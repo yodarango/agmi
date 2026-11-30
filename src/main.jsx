@@ -1,17 +1,71 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef(null);
+  const drawerRef = useRef(null);
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    const drawer = drawerRef.current;
+    if (!open) {
+      drawer.setAttribute('inert', '');
+      return;
+    }
+
+    drawer.removeAttribute('inert');
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current.focus();
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        setOpen(false);
+      } else if (event.key === 'Tab') {
+        const focusable = drawer.querySelectorAll('a[href], button:not([disabled])');
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    }
+
+    function handleResize() {
+      if (window.innerWidth > 900) setOpen(false);
+    }
+
+    document.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+      if (window.innerWidth <= 900) toggleRef.current?.focus();
+    };
+  }, [open]);
   return (<><a className="skip-link" href="#main">Skip to content</a>
 <div className="announcement"><span className="announcement-dot"></span> A place for hope, healing &amp; new beginnings <a href="/contact">We're here for you ↗</a></div>
 <header className="site-header"><div className="nav-wrap">
-<a href="/" className="brand" aria-label="Amazing Grace Ministries home"><span className="brand-mark" aria-hidden="true">✳</span><span className="brand-name">amazing grace<small>MINISTRIES</small></span></a>
+<a href="/" className="brand" aria-label="Amazing Grace Ministries home"><img className="brand-logo" src="/static/images/logo.jpg" alt="" width="64" height="64" /><span className="brand-name">amazing grace<small>MINISTRIES</small></span></a>
 <nav className="desktop-nav" aria-label="Main navigation"><a href="/about">Our Story</a><a href="/program">Women's Program</a><a href="/give">Get Involved</a><a href="/contact">Contact</a></nav>
 <div className="nav-actions"><a className="nav-give" href="/give">Give ↗</a><a className="button button-dark nav-help" href="/contact">Find help <span>↗</span></a></div>
-<button className="menu-toggle" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}><span></span><span></span></button></div>
-<nav id="mobile-menu" className="mobile-nav" aria-label="Mobile navigation" hidden={!open} onClick={() => setOpen(false)}><a href="/about">Our Story</a><a href="/program">Women's Program</a><a href="/give">Get Involved &amp; Give</a><a href="/contact">Contact &amp; Find Help</a></nav></header></>);
+<button ref={toggleRef} className="menu-toggle" type="button" aria-label="Open navigation" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}><span></span><span></span></button></div>
+<div className={`drawer-layer${open ? ' is-open' : ''}`} aria-hidden={!open}>
+  <div className="drawer-backdrop" onClick={() => setOpen(false)}></div>
+  <div id="mobile-menu" className="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" ref={drawerRef}>
+    <div className="drawer-header"><span>EXPLORE</span><button ref={closeRef} className="drawer-close" type="button" aria-label="Close navigation" onClick={() => setOpen(false)}>×</button></div>
+    <nav className="drawer-nav" aria-label="Mobile navigation"><a href="/about">Our Story <span>↗</span></a><a href="/program">Women's Program <span>↗</span></a><a href="/give">Get Involved &amp; Give <span>↗</span></a><a href="/contact">Contact <span>↗</span></a></nav>
+    <a className="button button-dark drawer-help" href="/contact">Find help <span>↗</span></a>
+    <p className="drawer-message">Faith, hope, and a place to begin again.</p>
+  </div>
+</div></header></>);
 }
 
 function Home() {
@@ -57,7 +111,7 @@ function Closing() { return (<>
 </>); }
 
 function Footer() { return (<>
-<footer className="footer"><div className="shell"><div className="footer-main"><div><a href="/" className="brand footer-brand"><span className="brand-mark" aria-hidden="true">✳</span><span className="brand-name">amazing grace<small>MINISTRIES</small></span></a><p>Faith, hope, and a place to begin again.</p></div><div><div className="footer-label">EXPLORE</div><a href="/about">Our Story</a><a href="/program">Women's Program</a><a href="/give">Get Involved</a></div><div><div className="footer-label">CONNECT</div><a href="/contact">Contact Us</a><a href="tel:+13048600148">(304) 860-0148</a><a href="mailto:333amazinggrace@gmail.com">333amazinggrace@gmail.com</a></div><div className="footer-note">A LITTLE LOVE<br /><em>goes a long way.</em></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} AMAZING GRACE MINISTRIES</span><span>MADE WITH FAITH &amp; A WHOLE LOT OF GRACE ✳</span></div></div></footer>
+<footer className="footer"><div className="shell"><div className="footer-main"><div><a href="/" className="brand footer-brand"><img className="brand-logo" src="/static/images/logo.jpg" alt="" width="64" height="64" /><span className="brand-name">amazing grace<small>MINISTRIES</small></span></a><p>Faith, hope, and a place to begin again.</p></div><div><div className="footer-label">EXPLORE</div><a href="/about">Our Story</a><a href="/program">Women's Program</a><a href="/give">Get Involved</a></div><div><div className="footer-label">CONNECT</div><a href="/contact">Contact Us</a><a href="tel:+13048600148">(304) 860-0148</a><a href="mailto:333amazinggrace@gmail.com">333amazinggrace@gmail.com</a></div><div className="footer-note">A LITTLE LOVE<br /><em>goes a long way.</em></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} AMAZING GRACE MINISTRIES</span><span>MADE WITH FAITH &amp; A WHOLE LOT OF GRACE ✳</span></div></div></footer>
 </>); }
 
 const pages = {
