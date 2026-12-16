@@ -2,3 +2,8 @@ node_modules/
 dist/
 agm
 .DS_Store
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]

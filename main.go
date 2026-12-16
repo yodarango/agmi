@@ -27,7 +27,7 @@ func main() {
 	})
 	port := os.Getenv("PORT")
 	if port == "" {
-		port = "8080"
+		port = "5000"
 	}
 	log.Printf("Amazing Grace Ministries listening on http://localhost:%s", port)
 	log.Fatal(http.ListenAndServe(":"+port, nil))

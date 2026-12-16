@@ -16,6 +16,6 @@ FROM alpine:3.21
 WORKDIR /app
 COPY --from=backend /app/server ./server
 COPY --from=frontend /app/dist ./dist
-ENV PORT=8017
-EXPOSE 8017
+ENV PORT=5000
+EXPOSE 5000
 CMD ["./server"]

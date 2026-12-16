@@ -1,23 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Deploy the current local working tree; unlike the Bennana script, this does
-# not automatically commit, push, or reset a remote Git checkout.
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SSH_TARGET="${SSH_TARGET:-root@96.30.194.79}"
-REMOTE_ROOT="/var/www/repos/agmi"
-REMOTE_DIR="$REMOTE_ROOT/app"
+PASSWORD_FILE="${DEPLOY_PASSWORD_FILE:-$HOME/.config/vps-stats/password}"
+[ "$#" -eq 1 ] && [ -n "$1" ] || { echo "Usage: $0 commit-message" >&2; exit 2; }
+cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
+[ "$(git branch --show-current)" = main ] || { echo "Deployments must start from main." >&2; exit 1; }
+[ -r "$PASSWORD_FILE" ] || { echo "Cannot read deployment password: $PASSWORD_FILE" >&2; exit 1; }
 
-echo "Preparing the dedicated deployment directory on $SSH_TARGET..."
-ssh -o BatchMode=yes "$SSH_TARGET" "set -eu; if [ -e '$REMOTE_DIR' ] && [ ! -f '$REMOTE_ROOT/.agmi-managed' ]; then echo 'Refusing to overwrite an unmanaged deployment directory' >&2; exit 1; fi; mkdir -p '$REMOTE_DIR'; touch '$REMOTE_ROOT/.agmi-managed'"
+git add -A
+if ! git diff --cached --quiet; then git commit -m "$1"; fi
+git fetch origin
+git merge --no-edit origin/main
+git push origin main
 
-echo "Syncing the application..."
-rsync -az --delete \
-  --exclude '.git/' --exclude 'node_modules/' --exclude 'dist/' \
-  --exclude '.DS_Store' \
-  "$ROOT_DIR/" "$SSH_TARGET:$REMOTE_DIR/"
-
-echo "Building and starting the container..."
-ssh -o BatchMode=yes "$SSH_TARGET" "set -eu; cd '$REMOTE_DIR'; docker compose -p agmi build; docker compose -p agmi up -d; for i in \$(seq 1 30); do if curl -fsS http://127.0.0.1:8017/ >/dev/null; then echo 'Application is responding on port 8017'; exit 0; fi; sleep 2; done; docker compose -p agmi logs --tail=50; exit 1"
-
-echo "Deployment complete. Check https://tmp.danielrangel.net/"
+python3 -c 'import json,sys; print(json.dumps({"password":sys.stdin.read().strip()}))' < "$PASSWORD_FILE" |
+  curl --fail --silent --show-error --max-time 1800 -X POST 'https://vps.shrood.app/deploy/agmi' -H 'Content-Type: application/json' -H 'Origin: https://vps.shrood.app' --data-binary @-
+printf '\nDeployment complete. Check https://amazing-grace-ministries.com/\n'

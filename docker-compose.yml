@@ -5,6 +5,6 @@ services:
     container_name: agmi
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8017:8017"
+      - "127.0.0.1:5000:5000"
     environment:
-      PORT: "8017"
+      PORT: "5000"
