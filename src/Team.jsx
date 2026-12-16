@@ -47,10 +47,10 @@ const team = [
     ],
   },
   {
-    name: 'Julie Parker', role: 'Intake Coordinator', initials: 'JP', photo: '/static/images/team/julie.webp', photoPosition: 'center 35%',
-    intro: 'A heart for loving people and seeing them through eyes of grace.',
+    name: 'Susan Wimberly', role: 'Intake Coordinator', initials: 'SW', photo: '/static/images/team/Susan Wimberly.webp', photoPosition: 'center 25%',
+    intro: 'Finding freedom and identity in the unconditional love of God.',
     story: [
-      'Jesus changed my life by giving me at heart to love like him and eyes to see people the way he does he gives me peace and joy something I’ve never had in my life, and he took all the bondage I was in from addiction to sexuality. He took my pride, took my anger, and he turned it into the best thing ever his love. I walk in my life today knowing I have purpose and a plan for my life and knowing what the word means love because my father’s always been that',
+      'In 2019, I went through a faith based program and graduated. It saved my life and began my real pursuit of Jesus and I will always be grateful for that. However, I still had a lot of performance driven ideas and a lot of fear of man in my heart, as well as anxiety. Coming to Amazing Grace changed all that. I knew Pastor Chris and Amber Kitzman and trusted them implicitly and so decided that this was what I needed and thank you Jesus, that was so right! Through real unconditional, love, worship and deliverance. I finally feel free! I finally know that God‘s love for me is unconditional and that He has loved me and has been for me, since before the creation of the Earth. I finally truly feel, that I don’t need drugs or the approval and affirmation of man, to know who I am or feel OK inside, ever again. Thank you, Jesus and thank you, Amazing Grace. I can’t wait to see what the future holds!',
     ],
   },
   {
