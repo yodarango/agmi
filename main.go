@@ -21,15 +21,15 @@ const socialMetadata = `<!-- social metadata start -->
     <meta property="og:title" content="{{.Title}}" />
     <meta property="og:description" content="{{.Description}}" />
     <meta property="og:url" content="{{.URL}}" />
-    <meta property="og:image" content="https://amazing-grace-ministries.com/static/images/logo.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="480" />
-    <meta property="og:image:height" content="480" />
+    <meta property="og:image" content="https://amazing-grace-ministries.com/static/images/logo-social.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="960" />
+    <meta property="og:image:height" content="960" />
     <meta property="og:image:alt" content="Amazing Grace Ministries logo" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="{{.Title}}" />
     <meta name="twitter:description" content="{{.Description}}" />
-    <meta name="twitter:image" content="https://amazing-grace-ministries.com/static/images/logo.jpg" />
+    <meta name="twitter:image" content="https://amazing-grace-ministries.com/static/images/logo-social.png" />
     <meta name="twitter:image:alt" content="Amazing Grace Ministries logo" />
     <!-- social metadata end -->`
 
