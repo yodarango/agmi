@@ -60,3 +60,78 @@
   .hero-bottom{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.drawer-layer,.drawer-backdrop,.mobile-drawer,.drawer-close{transition:none}}
+
+/* Team: an editorial introduction and expandable, personal stories. */
+.desktop-nav{gap:clamp(14px,2vw,28px)}
+.team-home{background:#e8ede3;padding:85px 0}
+.team-home-inner{display:flex;align-items:end;justify-content:space-between;gap:35px}
+.team-home h2,.team-section-heading h2{font:400 clamp(42px,4.5vw,64px)/1.08 'DM Serif Display',serif;letter-spacing:-.04em;margin:22px 0}
+.team-home h2 em,.team-section-heading h2 em{color:#819b80}
+.team-home p{font-size:17px;line-height:1.8;color:#68776e}
+.team-hero{background:#203d34;color:#fff;overflow:hidden}
+.team-hero-inner{min-height:590px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:40px;padding-top:85px;padding-bottom:85px}
+.team-hero-copy{position:relative;z-index:1;animation:team-enter .7s ease both}
+.team-hero h1{font:400 clamp(62px,7vw,100px)/1 'DM Serif Display',serif;letter-spacing:-.045em;margin:28px 0}
+.team-hero h1 em{color:#b9c9aa}
+.team-hero-copy p{max-width:510px;font-size:18px;line-height:1.8;color:#e0e8dd}
+.team-hero-copy .button{margin-top:35px}
+.team-hero-art{position:relative;aspect-ratio:1;max-width:420px;width:100%;justify-self:end;display:grid;place-items:center}
+.team-art-orbit{position:absolute;border:1px solid #a8bca575;border-radius:50%;inset:7%}
+.orbit-two{inset:17%;border-style:dashed;animation:team-orbit 60s linear infinite}
+.team-art-star{font-size:clamp(110px,18vw,220px);color:#c2d1b6;line-height:1;animation:team-breathe 6s ease-in-out infinite}
+.team-art-caption{position:absolute;bottom:8%;font-size:10px;letter-spacing:.24em;color:#d8e2d4;background:#203d34;padding:0 12px}
+.team-section{padding-top:115px;padding-bottom:120px;scroll-margin-top:30px}
+.team-section-heading{display:grid;grid-template-columns:1.1fr .9fr;align-items:end;gap:60px;margin-bottom:55px}
+.team-section-heading h2{margin-bottom:0}
+.team-section-heading>div>p{max-width:480px;color:#68776e;font-size:17px;line-height:1.8}
+.team-section-heading .team-story-note{font-size:13px;color:#788d79;margin-top:15px}
+.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px;align-items:start}
+.team-card{background:#fffefa;min-width:0;animation:team-enter .65s ease both;animation-delay:var(--card-delay);transition:box-shadow .3s,transform .3s}
+.team-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px #203d3410}
+.team-portrait{position:relative;aspect-ratio:4/3;overflow:hidden;background:#d9e2d5}
+.team-card:nth-child(3n+2) .team-portrait{background:#e6e0d2}
+.team-card:nth-child(3n) .team-portrait{background:#cad8cc}
+.team-portrait img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.team-card:hover .team-portrait img{transform:scale(1.04)}
+.team-placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#789079}
+.team-placeholder span{display:grid;place-items:center;width:115px;height:115px;border:1px solid #93a792;border-radius:50%;font:italic 47px 'DM Serif Display',serif;letter-spacing:-.05em}
+.team-placeholder small{font-size:10px;font-weight:700;letter-spacing:.16em}
+.team-number{position:absolute;top:18px;left:20px;color:#728872;font-size:11px;font-weight:700;letter-spacing:.12em}
+.team-card-body{padding:28px}
+.team-role{color:#718a72;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.5}
+.team-card h3{font:400 31px/1.1 'DM Serif Display',serif;letter-spacing:-.03em;margin:12px 0}
+.team-card-intro{min-height:56px;color:#68776e;font-size:15px;line-height:1.7}
+.team-story{margin-top:25px;border-top:1px solid #dce4d8}
+.team-story summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 0;cursor:pointer;list-style:none;font-size:13px;font-weight:700}
+.team-story summary::-webkit-details-marker{display:none}
+.team-story summary:focus-visible{outline:3px solid #c79545;outline-offset:4px}
+.story-toggle{display:grid;place-items:center;width:28px;height:28px;flex:none;border:1px solid #b6c4b2;border-radius:50%;font-size:20px;font-weight:400;line-height:1;transition:transform .3s}
+.team-story[open] .story-toggle{transform:rotate(45deg)}
+.team-story-content{padding:2px 0 8px;animation:team-enter .35s ease both}
+.team-story-content p{font-size:15px;line-height:1.85;color:#536b5e;margin-bottom:15px}
+.team-story-content p:last-child{margin-bottom:0}
+.team-quote{padding:80px 0;background:#dce5d9;text-align:center}
+.team-quote .eyebrow{justify-content:center}
+.team-quote p{font:400 clamp(36px,4.5vw,60px)/1.1 'DM Serif Display',serif;letter-spacing:-.04em;margin:25px 0}
+.team-quote p em{color:#789378}
+.team-quote .shell>span:last-child{font-size:10px;font-weight:700;letter-spacing:.17em;color:#748b75}
+@keyframes team-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes team-orbit{to{transform:rotate(360deg)}}
+@keyframes team-breathe{50%{transform:scale(1.07) rotate(8deg)}}
+@media(max-width:1100px) and (min-width:901px){.desktop-nav{gap:12px}.desktop-nav a,.nav-give{font-size:13px}.nav-wrap{gap:14px}.nav-actions{gap:14px}.brand-name{font-size:22px}}
+@media(max-width:900px){.team-hero-inner{grid-template-columns:1fr .65fr;min-height:500px}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.team-section-heading{gap:30px}}
+@media(max-width:640px){.team-home{padding:65px 0}.team-home-inner{display:block}.team-home .button{margin-top:25px}.team-hero-inner{display:block;min-height:0;padding-top:80px;padding-bottom:75px}.team-hero h1{font-size:58px}.team-hero-copy p{font-size:17px}.team-hero-art{display:none}.team-section{padding-top:75px;padding-bottom:75px}.team-section-heading{grid-template-columns:1fr;gap:20px;margin-bottom:35px}.team-section-heading h2{font-size:43px}.team-grid{grid-template-columns:1fr;gap:20px}.team-card-intro{min-height:0}.team-quote{padding:65px 0}}
+@media(prefers-reduced-motion:reduce){.team-hero-copy,.team-card,.team-art-orbit,.team-art-star,.team-story-content{animation:none}.team-card,.team-portrait img,.story-toggle{transition:none}}
+
+/* Consistent Lucide icon sizing across navigation, cards, and decorative marks. */
+.inline-icon{display:inline-block;width:16px;height:16px;vertical-align:-3px;flex:none}
+.button>.inline-icon,.text-link>.inline-icon,.card-link>.inline-icon,.drawer-nav a>.inline-icon{width:18px;height:18px}
+.announcement .inline-icon,.nav-give .inline-icon,.hero-bottom .inline-icon,.footer-bottom .inline-icon{width:14px;height:14px}
+.card-arrow{width:18px;height:18px;flex:none}
+.sun-icon{width:80px;height:80px;stroke-width:1}
+.card-symbol{width:54px;height:54px;stroke-width:1.4}
+.tag-icon{display:inline-block;width:20px;height:20px;color:#91a58c;vertical-align:middle;margin-right:8px}
+.contact-icon{width:35px;height:35px;stroke-width:1.5}
+.closing-star{width:360px;height:360px;stroke-width:.75}
+.team-art-star{width:clamp(110px,18vw,220px);height:clamp(110px,18vw,220px)}
+@media(max-width:640px){.closing-star{width:240px;height:240px}}

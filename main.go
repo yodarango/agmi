@@ -12,7 +12,7 @@ func main() {
 		log.Fatal("frontend build not found; run npm install and npm run build first")
 	}
 	files := http.FileServer(http.Dir(directory))
-	pages := map[string]bool{"/": true, "/about": true, "/program": true, "/give": true, "/contact": true}
+	pages := map[string]bool{"/": true, "/about": true, "/team": true, "/program": true, "/give": true, "/contact": true}
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet && r.Method != http.MethodHead {
 			w.Header().Set("Allow", "GET, HEAD")

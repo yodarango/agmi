@@ -1,0 +1,10 @@
+name: agmi
+services:
+  agmi:
+    build: .
+    container_name: agmi
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8017:8017"
+    environment:
+      PORT: "8017"
